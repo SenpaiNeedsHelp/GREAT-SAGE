@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "description": "Hand-authored synthetic examples; not collected online and not real DNS results."
+  },
+  "records": [
+    {
+      "domain": "example-login.test",
+      "permutation_type": "insertion",
+      "source": "synthetic_fixture",
+      "synthetic": true,
+      "dns": "synthetic-unresolved"
+    },
+    {
+      "domain": "examp1e.test",
+      "permutation_type": "homoglyph",
+      "source": "synthetic_fixture",
+      "synthetic": true,
+      "dns": "synthetic-unresolved"
+    },
+    {
+      "domain": "secure-example.test",
+      "permutation_type": "subdomain",
+      "source": "synthetic_fixture",
+      "synthetic": true,
+      "dns": "synthetic-unresolved"
+    },
+    {
+      "domain": "example-support.test"
+    },
+    {
+      "domain": "EXAMPLE-LOGIN.TEST",
+      "permutation_type": "case-duplicate",
+      "source": "synthetic_fixture",
+      "synthetic": true
+    },
+    {
+      "domain": "example-login.test",
+      "permutation_type": "exact-duplicate",
+      "source": "synthetic_fixture",
+      "synthetic": true
+    },
+    {
+      "domain": "example.com",
+      "permutation_type": "legitimate-domain",
+      "source": "synthetic_fixture",
+      "synthetic": true
+    },
+    {
+      "domain": "xn--bcher-kva.test",
+      "permutation_type": "idn-punycode",
+      "source": "synthetic_fixture",
+      "synthetic": true
+    },
+    {
+      "domain": "https://malformed.test/path",
+      "permutation_type": "malformed",
+      "source": "synthetic_fixture",
+      "synthetic": true
+    }
+  ]
+}

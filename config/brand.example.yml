@@ -1,0 +1,41 @@
+project:
+  name: "Autonomous Brand Protection Platform"
+  mode: "development"
+  live_collection_authorised: false
+  real_domain_configured: false
+
+brand:
+  name: "Development Test Brand"
+  primary_domain: "example.com"
+  legitimate_domains:
+    - "example.com"
+  legitimate_subdomains:
+    - "www.example.com"
+  keywords:
+    - "example"
+
+monitoring:
+  timezone: "Asia/Kathmandu"
+  page_capture_enabled: false
+  maximum_page_loads_per_candidate: 1
+
+collection:
+  certificate_transparency_enabled: false
+  rdap_enabled: false
+  dns_enabled: false
+  http_enabled: false
+  dnstwist_live_execution_enabled: false
+
+safety:
+  development_mode: true
+  allow_live_collection: false
+  allow_port_scanning: false
+  allow_service_enumeration: false
+  allow_vulnerability_scanning: false
+  allow_exploit_testing: false
+  allow_authentication_attempts: false
+  allow_form_submission: false
+  allow_captcha_bypass: false
+  allow_file_downloads: false
+  allow_contacting_domain_owners: false
+  allow_takedown_requests: false
