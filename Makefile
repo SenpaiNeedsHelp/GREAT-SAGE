@@ -1,4 +1,4 @@
-.PHONY: help setup check test coverage lint format format-check type-check compose-check db-up db-down db-status clean
+.PHONY: help setup check test coverage lint format format-check type-check compose-check db-up db-down db-status db-current db-upgrade db-downgrade import-fixture clean
 
 help:
 	@printf '%s\n' \
@@ -14,6 +14,10 @@ help:
 	  'db-up         Start the local PostgreSQL service' \
 	  'db-down       Stop the PostgreSQL service without removing its volume' \
 	  'db-status     Show PostgreSQL container status' \
+	  'db-current    Show the current Alembic revision' \
+	  'db-upgrade    Upgrade the local database to the latest revision' \
+	  'db-downgrade  Downgrade the local database to the base revision' \
+	  'import-fixture Import the local synthetic fixture' \
 	  'clean         Remove generated Python caches and coverage files only'
 
 setup:
@@ -51,6 +55,18 @@ db-down:
 
 db-status:
 	docker compose ps
+
+db-current:
+	.venv/bin/alembic current
+
+db-upgrade:
+	.venv/bin/alembic upgrade head
+
+db-downgrade:
+	.venv/bin/alembic downgrade base
+
+import-fixture:
+	.venv/bin/python -m brand_protection.cli import-fixture data/fixtures/dnstwist-sample.json
 
 clean:
 	find src tests -type d -name __pycache__ -prune -exec rm -rf {} +

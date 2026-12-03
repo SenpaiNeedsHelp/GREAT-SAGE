@@ -59,12 +59,23 @@ def load_synthetic_fixture(
     legitimate_domains: Sequence[str] = (),
 ) -> list[CandidateDomain]:
     """Load a local JSON fixture only when its metadata marks it synthetic."""
+    return normalize_candidates(
+        load_synthetic_records(path),
+        legitimate_domains,
+    )
+
+
+def load_synthetic_records(path: str | Path) -> list[object]:
+    """Return original fixture records after validating synthetic metadata."""
     fixture_path = Path(path)
     try:
-        payload = json.loads(fixture_path.read_text(encoding="utf-8"))
+        payload = json.loads(
+            fixture_path.read_text(encoding="utf-8"),
+            parse_constant=_reject_nonstandard_json_constant,
+        )
     except OSError as error:
         raise FixtureError(f"Could not read fixture file: {fixture_path}") from error
-    except json.JSONDecodeError as error:
+    except (json.JSONDecodeError, ValueError) as error:
         raise FixtureError(f"Fixture is not valid JSON: {fixture_path.name}") from error
 
     if not isinstance(payload, Mapping):
@@ -75,7 +86,11 @@ def load_synthetic_fixture(
         raise FixtureError('Fixture metadata must declare "synthetic": true')
     if not isinstance(records, list):
         raise FixtureError("Fixture records must be a JSON array")
-    return normalize_candidates(records, legitimate_domains)
+    return records
+
+
+def _reject_nonstandard_json_constant(value: str) -> None:
+    raise ValueError(f"non-standard JSON constant: {value}")
 
 
 def _as_text(value: Any, field_name: str, errors: list[str]) -> str | None:

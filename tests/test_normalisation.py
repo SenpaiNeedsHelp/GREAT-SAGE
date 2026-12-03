@@ -123,6 +123,28 @@ def test_rejects_fixture_without_synthetic_metadata(tmp_path: Path) -> None:
         raise AssertionError("non-synthetic fixture should be rejected")
 
 
+def test_rejects_malformed_json_fixture(tmp_path: Path) -> None:
+    path = tmp_path / "fixture.json"
+    path.write_text('{"metadata": NaN, "records": []}', encoding="utf-8")
+    try:
+        load_synthetic_fixture(path)
+    except FixtureError as error:
+        assert "not valid JSON" in str(error)
+    else:
+        raise AssertionError("non-standard JSON should be rejected")
+
+
+def test_rejects_fixture_with_wrong_top_level_structure(tmp_path: Path) -> None:
+    path = tmp_path / "fixture.json"
+    path.write_text("[]", encoding="utf-8")
+    try:
+        load_synthetic_fixture(path)
+    except FixtureError as error:
+        assert "JSON object" in str(error)
+    else:
+        raise AssertionError("fixture arrays should be rejected")
+
+
 def test_normalisation_requires_no_network(monkeypatch: MonkeyPatch) -> None:
     def fail_network(*args: object, **kwargs: object) -> None:
         raise AssertionError("network access is not allowed")
