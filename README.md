@@ -2,7 +2,7 @@
 
 A final-year project for safely handling potential phishing and brand-impersonation domains. Sprint 1 established the Python foundation; Sprint 2 adds an offline synthetic-data pipeline to local PostgreSQL.
 
-## Day 1 scope
+## Sprint 1 scope
 
 Implemented in Sprint 1: configuration loading and safety validation, a basic candidate-domain model, domain normalisation and deduplication, synthetic fixture parsing, and focused unit tests.
 
